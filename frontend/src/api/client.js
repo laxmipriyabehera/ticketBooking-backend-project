@@ -1,4 +1,5 @@
 const TOKEN_KEY = "tb_token";
+const API_BASE = import.meta.env.VITE_API_URL || "https://ticketbooking-project.onrender.com";
 
 export const apiRequest = async (endpoint, options = {}) => {
     const token = localStorage.getItem(TOKEN_KEY);
@@ -9,7 +10,7 @@ export const apiRequest = async (endpoint, options = {}) => {
         ...options.headers
     };
 
-    const response = await fetch(`/api${endpoint}`, {
+    const response = await fetch(`${API_BASE}/api${endpoint}`, {
         ...options,
         headers
     });
