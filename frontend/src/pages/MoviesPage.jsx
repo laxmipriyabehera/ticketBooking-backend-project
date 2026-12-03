@@ -105,8 +105,9 @@ export const MoviesPage = () => {
                         const movieShows = shows.filter(
                             (s) => s.movie === movie._id || s.movie?._id === movie._id
                         );
-                        const poster = movie.poster || movie.image;
+                        const poster = movie.poster || (movie.images && movie.images[0]) || movie.image;
                         const title = movie.title || movie.name;
+                        const price = movie.ticketPrice ?? movie.price ?? 0;
 
                         return (
                             <article key={movie._id} className="group flex flex-col">
@@ -151,7 +152,7 @@ export const MoviesPage = () => {
                                             </h2>
                                         </Link>
                                         <p className="mt-0.5 text-xs text-muted-foreground">
-                                            {movie.genre || "Movie"} · ₹{Number(movie.price || 0).toFixed(0)}
+                                            {movie.genre || "Movie"} · ₹{Number(price).toFixed(0)}
                                         </p>
                                     </div>
 

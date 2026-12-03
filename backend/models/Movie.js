@@ -40,6 +40,16 @@ const movieSchema = new mongoose.Schema(
       type: String,
       enum: ["Available", "Sold Out"],
       default: "Available"
+    },
+
+    poster: {
+      type: String,
+      default: ""
+    },
+
+    images: {
+      type: [String],
+      default: []
     }
   },
   {
