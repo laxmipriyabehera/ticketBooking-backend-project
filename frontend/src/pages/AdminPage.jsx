@@ -4,11 +4,13 @@ import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
 const EMPTY_MOVIE = {
-    title: "",
+    name: "",
+    language: "English",
     genre: "",
     releaseYear: "",
     rating: "",
-    price: ""
+    ticketPrice: "",
+    poster: ""
 };
 
 export const AdminPage = () => {
@@ -57,11 +59,13 @@ export const AdminPage = () => {
             await apiRequest("/movies/add", {
                 method: "POST",
                 body: JSON.stringify({
-                    title: movieForm.title.trim(),
+                    name: movieForm.name.trim(),
+                    language: movieForm.language.trim() || "English",
                     genre: movieForm.genre.trim(),
                     releaseYear: Number(movieForm.releaseYear),
                     rating: Number(movieForm.rating),
-                    price: Number(movieForm.price)
+                    ticketPrice: Number(movieForm.ticketPrice),
+                    poster: movieForm.poster.trim()
                 })
             });
             setMovieForm(EMPTY_MOVIE);
@@ -159,10 +163,19 @@ export const AdminPage = () => {
                     >
                         <h2 className="text-base font-semibold">Add Movie</h2>
                         <input
-                            placeholder="Title"
+                            placeholder="Movie Name"
                             required
-                            value={movieForm.title}
-                            onChange={(e) => setMovieForm({ ...movieForm, title: e.target.value })}
+                            value={movieForm.name}
+                            onChange={(e) => setMovieForm({ ...movieForm, name: e.target.value })}
+                            className="h-9 w-full rounded border border-input px-3 text-sm"
+                        />
+                        <input
+                            placeholder="Language (e.g. English)"
+                            required
+                            value={movieForm.language}
+                            onChange={(e) =>
+                                setMovieForm({ ...movieForm, language: e.target.value })
+                            }
                             className="h-9 w-full rounded border border-input px-3 text-sm"
                         />
                         <input
@@ -184,8 +197,10 @@ export const AdminPage = () => {
                         />
                         <input
                             type="number"
+                            min="1"
+                            max="10"
                             step="0.1"
-                            placeholder="Rating (e.g. 8.5)"
+                            placeholder="Rating (1 - 10)"
                             required
                             value={movieForm.rating}
                             onChange={(e) => setMovieForm({ ...movieForm, rating: e.target.value })}
@@ -193,10 +208,20 @@ export const AdminPage = () => {
                         />
                         <input
                             type="number"
+                            min="1"
                             placeholder="Ticket Price (₹)"
                             required
-                            value={movieForm.price}
-                            onChange={(e) => setMovieForm({ ...movieForm, price: e.target.value })}
+                            value={movieForm.ticketPrice}
+                            onChange={(e) =>
+                                setMovieForm({ ...movieForm, ticketPrice: e.target.value })
+                            }
+                            className="h-9 w-full rounded border border-input px-3 text-sm"
+                        />
+                        <input
+                            type="url"
+                            placeholder="Poster URL (optional)"
+                            value={movieForm.poster}
+                            onChange={(e) => setMovieForm({ ...movieForm, poster: e.target.value })}
                             className="h-9 w-full rounded border border-input px-3 text-sm"
                         />
                         <button
@@ -220,9 +245,11 @@ export const AdminPage = () => {
                             <tbody className="divide-y divide-border">
                                 {movies.map((m) => (
                                     <tr key={m._id}>
-                                        <td className="px-4 py-3 font-medium">{m.title || m.name}</td>
+                                        <td className="px-4 py-3 font-medium">{m.name || m.title}</td>
                                         <td className="px-4 py-3 text-muted-foreground">{m.genre}</td>
-                                        <td className="px-4 py-3">₹{Number(m.price || 0).toFixed(2)}</td>
+                                        <td className="px-4 py-3">
+                                            ₹{Number(m.ticketPrice ?? m.price ?? 0).toFixed(2)}
+                                        </td>
                                         <td className="px-4 py-3 text-right">
                                             <button
                                                 type="button"
